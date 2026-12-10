@@ -4,11 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administration – Westcoast Education</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/colors.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/navbar.css">
+  <link rel="stylesheet" href="../assets/utilities.css">
+  <link rel="stylesheet" href="admin.css">
   <script src="../data/courses.js" defer></script>
   <script src="../data/teachers.js" defer></script>
   <script src="../data/bookings.js" defer></script>
-  <script src="../data/utils.js" defer></script>
+  <script src="../assets/utils.js" defer></script>
   <script src="admin.js" defer></script>
 </head>
 <body>
@@ -68,10 +72,6 @@
                 <label class="form__label" for="course-teacher-input">Lärare</label>
                 <select class="form__input" id="course-teacher-input" name="teacher" required>
                   <option value="">Välj lärare</option>
-                  <option value="Lars Nilsson">Lars Nilsson</option>
-                  <option value="Maria Andersson">Maria Andersson</option>
-                  <option value="Johan Berg">Johan Berg</option>
-                  <option value="Fatima Hassan">Fatima Hassan</option>
                 </select>
               </div>
 
@@ -110,7 +110,7 @@
             <h2 id="courses-title">Kurser och lärare</h2>
             <p class="section__intro">Byt lärare i listan för att matcha läraren till kursen, eller ta bort en kurs.</p>
 
-            <!-- JS: töm tbody och skapa en <tr> per kurs. data-course-id på select och knapp talar om vilken kurs det gäller.
+            <!-- JS: skapa en <tr> per kurs. data-course-id på select och knapp talar om vilken kurs det gäller.
                  Lyssna på "change" på .course-row__teacher (byt lärare) och "click" på .course-row__delete (ta bort kursen ur courses-arrayen). -->
             <div class="table-wrapper">
               <table class="table">
@@ -122,72 +122,7 @@
                     <th scope="col"><span class="visually-hidden">Ta bort</span></th>
                   </tr>
                 </thead>
-                <tbody id="admin-course-list">
-                  <tr>
-                    <td>JavaScript grundkurs</td>
-                    <td>WE-101</td>
-                    <td>
-                      <label class="visually-hidden" for="teacher-1">Lärare för JavaScript grundkurs</label>
-                      <select class="form__input course-row__teacher" id="teacher-1" data-course-id="1">
-                        <option value="Lars Nilsson" selected>Lars Nilsson</option>
-                        <option value="Maria Andersson">Maria Andersson</option>
-                        <option value="Johan Berg">Johan Berg</option>
-                        <option value="Fatima Hassan">Fatima Hassan</option>
-                      </select>
-                    </td>
-                    <td>
-                      <button class="button button--danger button--small course-row__delete" type="button" data-course-id="1">Ta bort</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Modern HTML och CSS</td>
-                    <td>WE-102</td>
-                    <td>
-                      <label class="visually-hidden" for="teacher-2">Lärare för Modern HTML och CSS</label>
-                      <select class="form__input course-row__teacher" id="teacher-2" data-course-id="2">
-                        <option value="Lars Nilsson">Lars Nilsson</option>
-                        <option value="Maria Andersson" selected>Maria Andersson</option>
-                        <option value="Johan Berg">Johan Berg</option>
-                        <option value="Fatima Hassan">Fatima Hassan</option>
-                      </select>
-                    </td>
-                    <td>
-                      <button class="button button--danger button--small course-row__delete" type="button" data-course-id="2">Ta bort</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>React för nybörjare</td>
-                    <td>WE-201</td>
-                    <td>
-                      <label class="visually-hidden" for="teacher-3">Lärare för React för nybörjare</label>
-                      <select class="form__input course-row__teacher" id="teacher-3" data-course-id="3">
-                        <option value="Lars Nilsson">Lars Nilsson</option>
-                        <option value="Maria Andersson">Maria Andersson</option>
-                        <option value="Johan Berg" selected>Johan Berg</option>
-                        <option value="Fatima Hassan">Fatima Hassan</option>
-                      </select>
-                    </td>
-                    <td>
-                      <button class="button button--danger button--small course-row__delete" type="button" data-course-id="3">Ta bort</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Backend med Node.js</td>
-                    <td>WE-202</td>
-                    <td>
-                      <label class="visually-hidden" for="teacher-4">Lärare för Backend med Node.js</label>
-                      <select class="form__input course-row__teacher" id="teacher-4" data-course-id="4">
-                        <option value="Lars Nilsson">Lars Nilsson</option>
-                        <option value="Maria Andersson">Maria Andersson</option>
-                        <option value="Johan Berg">Johan Berg</option>
-                        <option value="Fatima Hassan" selected>Fatima Hassan</option>
-                      </select>
-                    </td>
-                    <td>
-                      <button class="button button--danger button--small course-row__delete" type="button" data-course-id="4">Ta bort</button>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="admin-course-list"></tbody>
               </table>
             </div>
           </section>
@@ -195,68 +130,8 @@
           <section aria-labelledby="bookings-title">
             <h2 id="bookings-title">Bokade deltagare per kurs</h2>
 
-            <!-- JS: töm behållaren och skapa en .booking-group per kurs med kursens bokningar i tabellen -->
-            <div id="bookings-list">
-              <article class="card booking-group">
-                <h3>JavaScript grundkurs <span class="booking-group__count">(WE-101 · 3 bokningar)</span></h3>
-                <div class="table-wrapper">
-                  <table class="table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Namn</th>
-                        <th scope="col">E-post</th>
-                        <th scope="col">Mobil</th>
-                        <th scope="col">Upplägg</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Anna Svensson</td>
-                        <td>anna.svensson@example.com</td>
-                        <td>070-111 22 33</td>
-                        <td>Klassrum</td>
-                      </tr>
-                      <tr>
-                        <td>Erik Johansson</td>
-                        <td>erik.johansson@example.com</td>
-                        <td>073-444 55 66</td>
-                        <td>Distans</td>
-                      </tr>
-                      <tr>
-                        <td>Sara Lindqvist</td>
-                        <td>sara.lindqvist@example.com</td>
-                        <td>076-777 88 99</td>
-                        <td>Klassrum</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </article>
-
-              <article class="card booking-group">
-                <h3>Modern HTML och CSS <span class="booking-group__count">(WE-102 · 1 bokning)</span></h3>
-                <div class="table-wrapper">
-                  <table class="table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Namn</th>
-                        <th scope="col">E-post</th>
-                        <th scope="col">Mobil</th>
-                        <th scope="col">Upplägg</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Mohammed Ali</td>
-                        <td>mohammed.ali@example.com</td>
-                        <td>072-123 45 67</td>
-                        <td>Distans</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </article>
-            </div>
+            <!-- JS: skapa en .booking-group per kurs med kursens bokningar i tabellen -->
+            <div id="bookings-list"></div>
           </section>
         </div>
       </div>

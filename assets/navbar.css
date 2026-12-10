@@ -1,0 +1,60 @@
+/* Sidhuvud och navigering */
+
+/* --- Sidhuvud och navigering --- */
+.site-header {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding-block: var(--space-m);
+}
+
+.logo {
+  font-size: var(--font-size-large);
+  font-weight: 700;
+  color: var(--color-surface);
+  text-decoration: none;
+}
+
+.logo__highlight {
+  color: var(--color-highlight);
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-surface);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav__link:hover,
+.nav__link--active {
+  color: var(--color-highlight);
+}
+
+.nav__link--active {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.nav__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}

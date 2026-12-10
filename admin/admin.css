@@ -1,0 +1,34 @@
+/* Administration (admin/index.html) */
+
+/* --- Admin --- */
+.admin-column {
+  display: grid;
+  gap: var(--space-l);
+  align-content: start;
+}
+
+.course-row__teacher {
+  min-width: 11rem;
+}
+
+.admin-layout {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.booking-group {
+  margin-bottom: var(--space-l);
+}
+
+.booking-group__count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: 400;
+}
+
+@media (min-width: 64rem) {
+  .admin-layout {
+    grid-template-columns: 22rem 1fr;
+    align-items: start;
+  }
+}

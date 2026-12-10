@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JavaScript grundkurs – Westcoast Education</title>
+  <title>Kurs – Westcoast Education</title>
   <link rel="stylesheet" href="../../assets/css/style.css">
   <script src="../../data/courses.js" defer></script>
   <script src="../../data/teachers.js" defer></script>
@@ -37,43 +37,41 @@
 
       <!-- JS: hämta kursens id från adressen (?id=1) och fyll i innehållet nedan från courses-arrayen -->
       <article class="course-details section" id="course-details">
-        <img class="course-details__image" id="course-image" src="../../assets/images/javascript.svg" alt="Illustration för kursen JavaScript grundkurs">
+        <img class="course-details__image" id="course-image" src="../../assets/images/placeholder.svg" alt="">
 
         <div class="course-details__info">
           <div>
-            <p class="course-details__number">Kursnummer <span id="course-number">WE-101</span></p>
-            <h1 id="course-title">JavaScript grundkurs</h1>
-            <p id="course-description">Lär dig grunderna i JavaScript: variabler, funktioner, arrayer, objekt och hur du arbetar med DOM:en för att göra webbsidor interaktiva.</p>
+            <p class="course-details__number">Kursnummer <span id="course-number"></span></p>
+            <h1 id="course-title"></h1>
+            <p id="course-description"></p>
 
             <!-- JS: sätt betyget med course-rating-stars.style.setProperty("--rating", 4.5) och skriv siffrorna i spanen -->
             <p class="rating" id="course-rating">
-              <span class="rating__stars" id="course-rating-stars" style="--rating: 4.5;" aria-hidden="true">★★★★★</span>
+              <span class="rating__stars" id="course-rating-stars" style="--rating: 0;" aria-hidden="true">★★★★★</span>
               <span class="rating__text">
-                <span id="course-rating-value">4,5</span> av 5 i snittbetyg
-                (<span id="course-rating-count">32</span> omdömen)
+                <span id="course-rating-value"></span> av 5 i snittbetyg
+                (<span id="course-rating-count"></span> omdömen)
               </span>
             </p>
           </div>
 
           <dl class="fact-list card">
             <dt class="fact-list__term">Lärare</dt>
-            <dd class="fact-list__value" id="course-teacher">Lars Nilsson</dd>
+            <dd class="fact-list__value" id="course-teacher"></dd>
             <dt class="fact-list__term">Antal dagar</dt>
-            <dd class="fact-list__value" id="course-days">5 dagar</dd>
+            <dd class="fact-list__value" id="course-days"></dd>
             <dt class="fact-list__term">Upplägg</dt>
-            <dd class="fact-list__value" id="course-format">Klassrum och distans</dd>
+            <dd class="fact-list__value" id="course-format"></dd>
             <dt class="fact-list__term">Datum</dt>
-            <dd class="fact-list__value" id="course-dates">
-              <time datetime="2027-02-08">8 februari 2027</time> – <time datetime="2027-02-12">12 februari 2027</time>
-            </dd>
+            <dd class="fact-list__value" id="course-dates"></dd>
             <dt class="fact-list__term">Pris</dt>
-            <dd class="fact-list__value" id="course-price">4 995 kr</dd>
+            <dd class="fact-list__value" id="course-price"></dd>
           </dl>
 
           <!-- JS: lägg kursens id i länkarna, t.ex. booking.html?id=1&type=classroom -->
           <div class="course-details__actions">
-            <a class="button" id="book-classroom" href="../booking/booking.html?id=1&amp;type=classroom">Boka klassrum</a>
-            <a class="button button--secondary" id="book-distance" href="../booking/booking.html?id=1&amp;type=distance">Boka distans</a>
+            <a class="button" id="book-classroom" href="../booking/booking.html">Boka klassrum</a>
+            <a class="button button--secondary" id="book-distance" href="../booking/booking.html">Boka distans</a>
           </div>
         </div>
       </article>
@@ -81,15 +79,8 @@
       <section class="card section" aria-labelledby="content-title">
         <h2 id="content-title">Kursinnehåll</h2>
 
-        <!-- JS: töm listan och skapa ett <li> för varje punkt i kursens innehåll -->
-        <ul class="content-list" id="course-content">
-          <li class="content-list__item">Variabler, datatyper och operatorer</li>
-          <li class="content-list__item">Villkor och loopar</li>
-          <li class="content-list__item">Funktioner och arrow functions</li>
-          <li class="content-list__item">Arrayer och objekt</li>
-          <li class="content-list__item">DOM-manipulation och events</li>
-          <li class="content-list__item">Slutprojekt: en interaktiv webbsida</li>
-        </ul>
+        <!-- JS: skapa ett <li> för varje punkt i kursens innehåll -->
+        <ul class="content-list" id="course-content"></ul>
       </section>
     </div>
   </main>

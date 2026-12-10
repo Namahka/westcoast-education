@@ -1,0 +1,15 @@
+/* Logga in / skapa konto (pages/login/login.html) */
+
+/* --- Logga in / skapa konto bredvid varandra --- */
+.auth-layout {
+  display: grid;
+  gap: var(--space-l);
+  max-width: 60rem;
+}
+
+@media (min-width: 48rem) {
+  .auth-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

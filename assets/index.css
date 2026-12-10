@@ -1,0 +1,30 @@
+/* Startsidan (index.html) */
+
+/* Startsidan börjar med en hero som ska ligga kant i kant med sidhuvudet */
+.main--with-hero {
+  padding-top: 0;
+}
+
+/* --- Hero (stor rubrik överst på startsidan) --- */
+.hero {
+  margin-bottom: var(--space-xl);
+  padding-block: var(--space-xl);
+  background-color: var(--color-muted-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero__title {
+  font-size: var(--font-size-h1);
+}
+
+.hero__text {
+  max-width: 40rem;
+  font-size: var(--font-size-large);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding-block: 4rem;
+  }
+}

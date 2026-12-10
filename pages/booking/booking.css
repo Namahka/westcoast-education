@@ -1,0 +1,20 @@
+/* Bokningssidan (pages/booking/booking.html) */
+
+/* --- Bokningssammanfattning --- */
+.booking-summary {
+  margin-bottom: var(--space-l);
+  background-color: var(--color-muted-surface);
+  box-shadow: none;
+}
+
+/* --- Inloggning krävs (bokningssidan) --- */
+.login-required {
+  margin-bottom: var(--space-l);
+  border-left: 6px solid var(--color-accent);
+}
+
+.login-required__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}

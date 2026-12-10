@@ -1,0 +1,380 @@
+/* Gemensamma stilar för alla sidor: grund, layout, knappar, kort, formulär, popup, tabell, sidfot */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  accent-color: var(--color-primary); /* färg på radioknappar och checkboxar */
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-m);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-large);
+}
+
+p {
+  margin: 0 0 var(--space-m);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-accent-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-m);
+}
+
+main {
+  flex: 1;
+  padding-block: var(--space-xl);
+}
+
+.section {
+  margin-bottom: var(--space-xl);
+}
+
+.section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.section__intro {
+  color: var(--color-text-muted);
+}
+
+/* --- Knappar (används på både <a> och <button>) --- */
+.button {
+  display: inline-block;
+  padding: var(--space-s) var(--space-l);
+  border: 2px solid var(--color-accent-dark);
+  border-radius: var(--radius);
+  background-color: var(--color-accent-dark);
+  color: var(--color-surface);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.button:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-surface);
+}
+
+.button--secondary {
+  background-color: transparent;
+  color: var(--color-accent-dark);
+}
+
+.button--full {
+  width: 100%;
+}
+
+.button--small {
+  padding: var(--space-xs) var(--space-m);
+  font-size: var(--font-size-small);
+}
+
+.button--danger {
+  border-color: var(--color-danger);
+  background-color: transparent;
+  color: var(--color-danger);
+}
+
+.button--danger:hover {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger);
+  color: var(--color-surface);
+}
+
+/* --- Kurskort --- */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+}
+
+.course-card__image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.course-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-m);
+}
+
+.course-card__title {
+  margin: 0;
+}
+
+.course-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.course-card__link:hover {
+  color: var(--color-accent-dark);
+}
+
+.course-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-s);
+}
+
+.course-card__price {
+  font-weight: 700;
+}
+
+/* --- Taggar (små etiketter, t.ex. "Populär" eller "Distans") --- */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.125rem var(--space-s);
+  border-radius: 999px;
+  background-color: var(--color-muted-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+.tag--popular {
+  background-color: var(--color-accent-dark);
+  color: var(--color-surface);
+}
+
+/* --- Faktalista (term + värde, t.ex. "Kursnummer: WE-101") --- */
+.fact-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-xs) var(--space-m);
+  margin: 0;
+  font-size: var(--font-size-small);
+}
+
+.fact-list__term {
+  color: var(--color-text-muted);
+}
+
+.fact-list__value {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* --- Kort/panel (vit ruta med skugga) --- */
+.card {
+  padding: var(--space-l);
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* --- Formulär --- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form__label {
+  font-weight: 600;
+}
+
+.form__input {
+  width: 100%;
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  font: inherit;
+  color: inherit;
+}
+
+.form__input:focus {
+  border-color: var(--color-primary);
+}
+
+textarea.form__input {
+  resize: vertical;
+}
+
+.form__fieldset {
+  margin: 0;
+  padding: var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.form__legend {
+  padding-inline: var(--space-xs);
+  font-weight: 600;
+}
+
+.form__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+
+.form__hint {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+/* --- Popup (bygger på <dialog>, öppnas med dialog.showModal() i JS) --- */
+.popup {
+  max-width: 24rem;
+  padding: var(--space-xl) var(--space-l);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.popup::backdrop {
+  background-color: rgb(31 42 36 / 0.5);
+}
+
+.popup__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--space-m);
+  border-radius: 50%;
+  background-color: var(--color-success);
+  color: var(--color-surface);
+  font-size: var(--font-size-large);
+}
+
+/* --- Tabell --- */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+}
+
+.table th,
+.table td {
+  padding: var(--space-s) var(--space-m);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.table th {
+  background-color: var(--color-muted-surface);
+}
+
+/* --- Sidfot --- */
+.site-footer {
+  padding-block: var(--space-l);
+  background-color: var(--color-primary-dark);
+  color: var(--color-muted-surface);
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: var(--space-l);
+  }
+}

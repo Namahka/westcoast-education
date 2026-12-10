@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Westcoast Education – IT-utbildningar i klassrum och på distans.">
   <title>Westcoast Education – Populära kurser</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/colors.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/navbar.css">
+  <link rel="stylesheet" href="assets/utilities.css">
+  <link rel="stylesheet" href="assets/index.css">
   <script src="data/courses.js" defer></script>
-  <script src="data/utils.js" defer></script>
-  <script src="data/main.js" defer></script>
+  <script src="assets/utils.js" defer></script>
+  <script src="index.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -46,107 +50,8 @@
           <h2 id="popular-title">Populära kurser</h2>
         </div>
 
-        <!-- JS: töm listan och skapa ett <li> med kurskort för varje populär kurs i courses-arrayen -->
-        <ul class="course-grid" id="popular-courses">
-          <li>
-            <article class="course-card">
-              <img class="course-card__image" src="assets/images/javascript.svg" alt="">
-              <div class="course-card__body">
-                <ul class="tag-list">
-                  <li class="tag tag--popular">Populär</li>
-                  <li class="tag">Klassrum</li>
-                  <li class="tag">Distans</li>
-                </ul>
-                <h3 class="course-card__title">
-                  <a class="course-card__link" href="pages/course/course.html?id=1">JavaScript grundkurs</a>
-                </h3>
-                <dl class="fact-list">
-                  <dt class="fact-list__term">Kursnummer</dt>
-                  <dd class="fact-list__value">WE-101</dd>
-                  <dt class="fact-list__term">Längd</dt>
-                  <dd class="fact-list__value">5 dagar</dd>
-                </dl>
-                <div class="course-card__footer">
-                  <span class="course-card__price">4 995 kr</span>
-                  <a class="button button--secondary" href="pages/course/course.html?id=1">Läs mer</a>
-                </div>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="course-card">
-              <img class="course-card__image" src="assets/images/html-css.svg" alt="">
-              <div class="course-card__body">
-                <ul class="tag-list">
-                  <li class="tag tag--popular">Populär</li>
-                  <li class="tag">Distans</li>
-                </ul>
-                <h3 class="course-card__title">
-                  <a class="course-card__link" href="pages/course/course.html?id=2">Modern HTML och CSS</a>
-                </h3>
-                <dl class="fact-list">
-                  <dt class="fact-list__term">Kursnummer</dt>
-                  <dd class="fact-list__value">WE-102</dd>
-                  <dt class="fact-list__term">Längd</dt>
-                  <dd class="fact-list__value">3 dagar</dd>
-                </dl>
-                <div class="course-card__footer">
-                  <span class="course-card__price">3 495 kr</span>
-                  <a class="button button--secondary" href="pages/course/course.html?id=2">Läs mer</a>
-                </div>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="course-card">
-              <img class="course-card__image" src="assets/images/react.svg" alt="">
-              <div class="course-card__body">
-                <ul class="tag-list">
-                  <li class="tag tag--popular">Populär</li>
-                  <li class="tag">Klassrum</li>
-                </ul>
-                <h3 class="course-card__title">
-                  <a class="course-card__link" href="pages/course/course.html?id=3">React för nybörjare</a>
-                </h3>
-                <dl class="fact-list">
-                  <dt class="fact-list__term">Kursnummer</dt>
-                  <dd class="fact-list__value">WE-201</dd>
-                  <dt class="fact-list__term">Längd</dt>
-                  <dd class="fact-list__value">5 dagar</dd>
-                </dl>
-                <div class="course-card__footer">
-                  <span class="course-card__price">5 995 kr</span>
-                  <a class="button button--secondary" href="pages/course/course.html?id=3">Läs mer</a>
-                </div>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="course-card">
-              <img class="course-card__image" src="assets/images/typescript.svg" alt="">
-              <div class="course-card__body">
-                <ul class="tag-list">
-                  <li class="tag tag--popular">Populär</li>
-                  <li class="tag">Klassrum</li>
-                  <li class="tag">Distans</li>
-                </ul>
-                <h3 class="course-card__title">
-                  <a class="course-card__link" href="pages/course/course.html?id=7">TypeScript på riktigt</a>
-                </h3>
-                <dl class="fact-list">
-                  <dt class="fact-list__term">Kursnummer</dt>
-                  <dd class="fact-list__value">WE-204</dd>
-                  <dt class="fact-list__term">Längd</dt>
-                  <dd class="fact-list__value">3 dagar</dd>
-                </dl>
-                <div class="course-card__footer">
-                  <span class="course-card__price">4 495 kr</span>
-                  <a class="button button--secondary" href="pages/course/course.html?id=7">Läs mer</a>
-                </div>
-              </div>
-            </article>
-          </li>
-        </ul>
+        <!-- JS: skapa ett <li> med kurskort för varje populär kurs i courses-arrayen -->
+        <ul class="course-grid" id="popular-courses"></ul>
 
         <div class="section__actions">
           <a class="button" href="pages/courses/courses.html">Visa alla kurser</a>
