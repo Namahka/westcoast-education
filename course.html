@@ -12,7 +12,7 @@
       <a class="logo" href="index.html">Westcoast<span class="logo__highlight"> Education</span></a>
       <nav class="nav" aria-label="Huvudmeny">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Kurser</a></li>
+          <li><a class="nav__link" href="courses.html">Kurser</a></li>
           <li><a class="nav__link" href="login.html">Logga in</a></li>
           <li>
             <a class="nav__link" href="admin/" aria-label="Administration">
@@ -29,7 +29,7 @@
 
   <main>
     <div class="container">
-      <p><a href="index.html">&larr; Tillbaka till alla kurser</a></p>
+      <p><a href="courses.html">&larr; Tillbaka till alla kurser</a></p>
 
       <!-- JS: hämta kursens id från adressen (?id=1) och fyll i innehållet nedan från courses-arrayen -->
       <article class="course-details section" id="course-details">
@@ -40,9 +40,20 @@
             <p class="course-details__number">Kursnummer <span id="course-number">WE-101</span></p>
             <h1 id="course-title">JavaScript grundkurs</h1>
             <p id="course-description">Lär dig grunderna i JavaScript: variabler, funktioner, arrayer, objekt och hur du arbetar med DOM:en för att göra webbsidor interaktiva.</p>
+
+            <!-- JS: sätt betyget med course-rating-stars.style.setProperty("--rating", 4.5) och skriv siffrorna i spanen -->
+            <p class="rating" id="course-rating">
+              <span class="rating__stars" id="course-rating-stars" style="--rating: 4.5;" aria-hidden="true">★★★★★</span>
+              <span class="rating__text">
+                <span id="course-rating-value">4,5</span> av 5 i snittbetyg
+                (<span id="course-rating-count">32</span> omdömen)
+              </span>
+            </p>
           </div>
 
           <dl class="fact-list card">
+            <dt class="fact-list__term">Lärare</dt>
+            <dd class="fact-list__value" id="course-teacher">Lars Nilsson</dd>
             <dt class="fact-list__term">Antal dagar</dt>
             <dd class="fact-list__value" id="course-days">5 dagar</dd>
             <dt class="fact-list__term">Upplägg</dt>
@@ -63,27 +74,17 @@
         </div>
       </article>
 
-      <section class="section card" aria-labelledby="participants-title">
-        <h2 id="participants-title">Bokade deltagare</h2>
+      <section class="card section" aria-labelledby="content-title">
+        <h2 id="content-title">Kursinnehåll</h2>
 
-        <!-- JS: töm listan och skapa ett <li> per bokning som hör till kursen -->
-        <ul class="participant-list" id="participant-list">
-          <li class="participant-list__item">
-            <span class="participant-list__name">Anna Svensson</span>
-            <span class="participant-list__type">Klassrum</span>
-          </li>
-          <li class="participant-list__item">
-            <span class="participant-list__name">Erik Johansson</span>
-            <span class="participant-list__type">Distans</span>
-          </li>
-          <li class="participant-list__item">
-            <span class="participant-list__name">Sara Lindqvist</span>
-            <span class="participant-list__type">Klassrum</span>
-          </li>
-          <li class="participant-list__item">
-            <span class="participant-list__name">Mohammed Ali</span>
-            <span class="participant-list__type">Distans</span>
-          </li>
+        <!-- JS: töm listan och skapa ett <li> för varje punkt i kursens innehåll -->
+        <ul class="content-list" id="course-content">
+          <li class="content-list__item">Variabler, datatyper och operatorer</li>
+          <li class="content-list__item">Villkor och loopar</li>
+          <li class="content-list__item">Funktioner och arrow functions</li>
+          <li class="content-list__item">Arrayer och objekt</li>
+          <li class="content-list__item">DOM-manipulation och events</li>
+          <li class="content-list__item">Slutprojekt: en interaktiv webbsida</li>
         </ul>
       </section>
     </div>
