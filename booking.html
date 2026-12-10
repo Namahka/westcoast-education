@@ -12,7 +12,7 @@
       <a class="logo" href="index.html">Westcoast<span class="logo__highlight"> Education</span></a>
       <nav class="nav" aria-label="Huvudmeny">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Kurser</a></li>
+          <li><a class="nav__link" href="courses.html">Kurser</a></li>
           <li><a class="nav__link" href="login.html">Logga in</a></li>
           <li>
             <a class="nav__link" href="admin/" aria-label="Administration">
@@ -44,10 +44,22 @@
         </dl>
       </section>
 
-      <section class="card" aria-labelledby="form-title">
+      <!-- JS: om användaren INTE är inloggad visas denna ruta och formuläret nedan är dolt.
+           När användaren är inloggad: lägg till hidden här (login-required.hidden = true)
+           och ta bort hidden från formulärrutan (booking-form-section.hidden = false). -->
+      <section class="card login-required" id="login-required" aria-labelledby="login-required-title">
+        <h2 id="login-required-title">Logga in för att boka</h2>
+        <p>Du behöver vara inloggad för att boka en kurs. Har du inget konto kan du skapa ett gratis.</p>
+        <div class="login-required__actions">
+          <a class="button" href="login.html">Logga in</a>
+          <a class="button button--secondary" href="login.html#create-account">Skapa konto</a>
+        </div>
+      </section>
+
+      <section class="card" id="booking-form-section" aria-labelledby="form-title" hidden>
         <h2 id="form-title">Dina uppgifter</h2>
 
-        <!-- JS: lyssna på "submit", stoppa sidladdning och spara bokningen i bookings-arrayen -->
+        <!-- JS: lyssna på "submit", stoppa sidladdning, spara bokningen i bookings-arrayen och öppna booking-popup med showModal() -->
         <form class="form" id="booking-form">
           <fieldset class="form__fieldset">
             <legend class="form__legend">Hur vill du delta?</legend>
@@ -86,6 +98,14 @@
         </form>
       </section>
     </div>
+
+    <!-- Popup: <dialog> är dold tills JS anropar showModal() efter att bokningen skickats. -->
+    <dialog class="popup" id="booking-popup" aria-labelledby="booking-popup-title">
+      <span class="popup__icon" aria-hidden="true">&check;</span>
+      <h2 id="booking-popup-title">Din bokning är bekräftad</h2>
+      <p>Tack! En bekräftelse och faktura skickas till dig.</p>
+      <a class="button" href="courses.html">Till kurserna</a>
+    </dialog>
   </main>
 
   <footer class="site-footer">
