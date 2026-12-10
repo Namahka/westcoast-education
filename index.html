@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Westcoast Education – IT-utbildningar i klassrum och på distans.">
   <title>Westcoast Education – Populära kurser</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="data/courses.js" defer></script>
+  <script src="data/utils.js" defer></script>
+  <script src="data/main.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -13,8 +16,8 @@
       <a class="logo" href="index.html">Westcoast<span class="logo__highlight"> Education</span></a>
       <nav class="nav" aria-label="Huvudmeny">
         <ul class="nav__list">
-          <li><a class="nav__link" href="courses.html">Kurser</a></li>
-          <li><a class="nav__link" href="login.html">Logga in</a></li>
+          <li><a class="nav__link" href="pages/courses/courses.html">Kurser</a></li>
+          <li><a class="nav__link" href="pages/login/login.html">Logga in</a></li>
           <li>
             <a class="nav__link" href="admin/" aria-label="Administration">
               <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -33,7 +36,7 @@
       <div class="container">
         <h1 class="hero__title" id="page-title">Lär dig webb- och apputveckling</h1>
         <p class="hero__text">Lärarledda kurser i klassrum strax norr om Göteborg eller på distans. Hitta kursen som tar dig vidare.</p>
-        <a class="button" href="courses.html">Se alla kurser</a>
+        <a class="button" href="pages/courses/courses.html">Se alla kurser</a>
       </div>
     </section>
 
@@ -47,7 +50,7 @@
         <ul class="course-grid" id="popular-courses">
           <li>
             <article class="course-card">
-              <img class="course-card__image" src="images/javascript.svg" alt="">
+              <img class="course-card__image" src="assets/images/javascript.svg" alt="">
               <div class="course-card__body">
                 <ul class="tag-list">
                   <li class="tag tag--popular">Populär</li>
@@ -55,7 +58,7 @@
                   <li class="tag">Distans</li>
                 </ul>
                 <h3 class="course-card__title">
-                  <a class="course-card__link" href="course.html?id=1">JavaScript grundkurs</a>
+                  <a class="course-card__link" href="pages/course/course.html?id=1">JavaScript grundkurs</a>
                 </h3>
                 <dl class="fact-list">
                   <dt class="fact-list__term">Kursnummer</dt>
@@ -65,21 +68,21 @@
                 </dl>
                 <div class="course-card__footer">
                   <span class="course-card__price">4 995 kr</span>
-                  <a class="button button--secondary" href="course.html?id=1">Läs mer</a>
+                  <a class="button button--secondary" href="pages/course/course.html?id=1">Läs mer</a>
                 </div>
               </div>
             </article>
           </li>
           <li>
             <article class="course-card">
-              <img class="course-card__image" src="images/html-css.svg" alt="">
+              <img class="course-card__image" src="assets/images/html-css.svg" alt="">
               <div class="course-card__body">
                 <ul class="tag-list">
                   <li class="tag tag--popular">Populär</li>
                   <li class="tag">Distans</li>
                 </ul>
                 <h3 class="course-card__title">
-                  <a class="course-card__link" href="course.html?id=2">Modern HTML och CSS</a>
+                  <a class="course-card__link" href="pages/course/course.html?id=2">Modern HTML och CSS</a>
                 </h3>
                 <dl class="fact-list">
                   <dt class="fact-list__term">Kursnummer</dt>
@@ -89,21 +92,21 @@
                 </dl>
                 <div class="course-card__footer">
                   <span class="course-card__price">3 495 kr</span>
-                  <a class="button button--secondary" href="course.html?id=2">Läs mer</a>
+                  <a class="button button--secondary" href="pages/course/course.html?id=2">Läs mer</a>
                 </div>
               </div>
             </article>
           </li>
           <li>
             <article class="course-card">
-              <img class="course-card__image" src="images/react.svg" alt="">
+              <img class="course-card__image" src="assets/images/react.svg" alt="">
               <div class="course-card__body">
                 <ul class="tag-list">
                   <li class="tag tag--popular">Populär</li>
                   <li class="tag">Klassrum</li>
                 </ul>
                 <h3 class="course-card__title">
-                  <a class="course-card__link" href="course.html?id=3">React för nybörjare</a>
+                  <a class="course-card__link" href="pages/course/course.html?id=3">React för nybörjare</a>
                 </h3>
                 <dl class="fact-list">
                   <dt class="fact-list__term">Kursnummer</dt>
@@ -113,14 +116,14 @@
                 </dl>
                 <div class="course-card__footer">
                   <span class="course-card__price">5 995 kr</span>
-                  <a class="button button--secondary" href="course.html?id=3">Läs mer</a>
+                  <a class="button button--secondary" href="pages/course/course.html?id=3">Läs mer</a>
                 </div>
               </div>
             </article>
           </li>
           <li>
             <article class="course-card">
-              <img class="course-card__image" src="images/typescript.svg" alt="">
+              <img class="course-card__image" src="assets/images/typescript.svg" alt="">
               <div class="course-card__body">
                 <ul class="tag-list">
                   <li class="tag tag--popular">Populär</li>
@@ -128,7 +131,7 @@
                   <li class="tag">Distans</li>
                 </ul>
                 <h3 class="course-card__title">
-                  <a class="course-card__link" href="course.html?id=7">TypeScript på riktigt</a>
+                  <a class="course-card__link" href="pages/course/course.html?id=7">TypeScript på riktigt</a>
                 </h3>
                 <dl class="fact-list">
                   <dt class="fact-list__term">Kursnummer</dt>
@@ -138,7 +141,7 @@
                 </dl>
                 <div class="course-card__footer">
                   <span class="course-card__price">4 495 kr</span>
-                  <a class="button button--secondary" href="course.html?id=7">Läs mer</a>
+                  <a class="button button--secondary" href="pages/course/course.html?id=7">Läs mer</a>
                 </div>
               </div>
             </article>
@@ -146,7 +149,7 @@
         </ul>
 
         <div class="section__actions">
-          <a class="button" href="courses.html">Visa alla kurser</a>
+          <a class="button" href="pages/courses/courses.html">Visa alla kurser</a>
         </div>
       </section>
     </div>

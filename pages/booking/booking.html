@@ -4,18 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Boka kurs – Westcoast Education</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../data/courses.js" defer></script>
+  <script src="../../data/bookings.js" defer></script>
+  <script src="../../data/utils.js" defer></script>
+  <script src="../../data/booking.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="logo" href="index.html">Westcoast<span class="logo__highlight"> Education</span></a>
+      <a class="logo" href="../../index.html">Westcoast<span class="logo__highlight"> Education</span></a>
       <nav class="nav" aria-label="Huvudmeny">
         <ul class="nav__list">
-          <li><a class="nav__link" href="courses.html">Kurser</a></li>
-          <li><a class="nav__link" href="login.html">Logga in</a></li>
+          <li><a class="nav__link" href="../courses/courses.html">Kurser</a></li>
+          <li><a class="nav__link" href="../login/login.html">Logga in</a></li>
           <li>
-            <a class="nav__link" href="admin/" aria-label="Administration">
+            <a class="nav__link" href="../../admin/" aria-label="Administration">
               <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"/>
                 <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
@@ -51,8 +55,8 @@
         <h2 id="login-required-title">Logga in för att boka</h2>
         <p>Du behöver vara inloggad för att boka en kurs. Har du inget konto kan du skapa ett gratis.</p>
         <div class="login-required__actions">
-          <a class="button" href="login.html">Logga in</a>
-          <a class="button button--secondary" href="login.html#create-account">Skapa konto</a>
+          <a class="button" href="../login/login.html">Logga in</a>
+          <a class="button button--secondary" href="../login/login.html#create-account">Skapa konto</a>
         </div>
       </section>
 
@@ -104,7 +108,7 @@
       <span class="popup__icon" aria-hidden="true">&check;</span>
       <h2 id="booking-popup-title">Din bokning är bekräftad</h2>
       <p>Tack! En bekräftelse och faktura skickas till dig.</p>
-      <a class="button" href="courses.html">Till kurserna</a>
+      <a class="button" href="../courses/courses.html">Till kurserna</a>
     </dialog>
   </main>
 

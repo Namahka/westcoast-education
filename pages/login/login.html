@@ -4,18 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Logga in – Westcoast Education</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../data/utils.js" defer></script>
+  <script src="../../data/login.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="logo" href="index.html">Westcoast<span class="logo__highlight"> Education</span></a>
+      <a class="logo" href="../../index.html">Westcoast<span class="logo__highlight"> Education</span></a>
       <nav class="nav" aria-label="Huvudmeny">
         <ul class="nav__list">
-          <li><a class="nav__link" href="courses.html">Kurser</a></li>
+          <li><a class="nav__link" href="../courses/courses.html">Kurser</a></li>
           <li><a class="nav__link nav__link--active" href="login.html" aria-current="page">Logga in</a></li>
           <li>
-            <a class="nav__link" href="admin/" aria-label="Administration">
+            <a class="nav__link" href="../../admin/" aria-label="Administration">
               <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"/>
                 <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
@@ -81,7 +83,7 @@
       <span class="popup__icon" aria-hidden="true">&check;</span>
       <h2 id="popup-title">Du är inloggad</h2>
       <p>Välkommen tillbaka! Nu kan du boka kurser.</p>
-      <a class="button" href="courses.html">Till kurserna</a>
+      <a class="button" href="../courses/courses.html">Till kurserna</a>
     </dialog>
 
     <!-- Popup: visas när kontot är skapat. Öppnas med showModal() på samma sätt som login-popup. -->
@@ -90,7 +92,7 @@
       <h2 id="register-popup-title">Ditt konto är skapat</h2>
       <p>Välkommen till Westcoast Education! Nu är du inloggad och kan boka kurser.</p>
       <!-- JS: sätt href till bokningssidan användaren kom ifrån, t.ex. booking.html?id=1 -->
-      <a class="button" id="register-continue" href="booking.html">Fortsätt till bokningen</a>
+      <a class="button" id="register-continue" href="../booking/booking.html">Fortsätt till bokningen</a>
     </dialog>
   </main>
 
