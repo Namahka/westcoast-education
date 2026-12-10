@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript grundkurs – Westcoast Education</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">Westcoast<span class="logo__highlight"> Education</span></a>
+      <nav class="nav" aria-label="Huvudmeny">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Kurser</a></li>
+          <li><a class="nav__link" href="login.html">Logga in</a></li>
+          <li>
+            <a class="nav__link" href="admin/" aria-label="Administration">
+              <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <p><a href="index.html">&larr; Tillbaka till alla kurser</a></p>
+
+      <!-- JS: hämta kursens id från adressen (?id=1) och fyll i innehållet nedan från courses-arrayen -->
+      <article class="course-details section" id="course-details">
+        <img class="course-details__image" id="course-image" src="images/javascript.svg" alt="Illustration för kursen JavaScript grundkurs">
+
+        <div class="course-details__info">
+          <div>
+            <p class="course-details__number">Kursnummer <span id="course-number">WE-101</span></p>
+            <h1 id="course-title">JavaScript grundkurs</h1>
+            <p id="course-description">Lär dig grunderna i JavaScript: variabler, funktioner, arrayer, objekt och hur du arbetar med DOM:en för att göra webbsidor interaktiva.</p>
+          </div>
+
+          <dl class="fact-list card">
+            <dt class="fact-list__term">Antal dagar</dt>
+            <dd class="fact-list__value" id="course-days">5 dagar</dd>
+            <dt class="fact-list__term">Upplägg</dt>
+            <dd class="fact-list__value" id="course-format">Klassrum och distans</dd>
+            <dt class="fact-list__term">Datum</dt>
+            <dd class="fact-list__value" id="course-dates">
+              <time datetime="2027-02-08">8 februari 2027</time> – <time datetime="2027-02-12">12 februari 2027</time>
+            </dd>
+            <dt class="fact-list__term">Pris</dt>
+            <dd class="fact-list__value" id="course-price">4 995 kr</dd>
+          </dl>
+
+          <!-- JS: lägg kursens id i länkarna, t.ex. booking.html?id=1&type=classroom -->
+          <div class="course-details__actions">
+            <a class="button" id="book-classroom" href="booking.html?id=1&amp;type=classroom">Boka klassrum</a>
+            <a class="button button--secondary" id="book-distance" href="booking.html?id=1&amp;type=distance">Boka distans</a>
+          </div>
+        </div>
+      </article>
+
+      <section class="section card" aria-labelledby="participants-title">
+        <h2 id="participants-title">Bokade deltagare</h2>
+
+        <!-- JS: töm listan och skapa ett <li> per bokning som hör till kursen -->
+        <ul class="participant-list" id="participant-list">
+          <li class="participant-list__item">
+            <span class="participant-list__name">Anna Svensson</span>
+            <span class="participant-list__type">Klassrum</span>
+          </li>
+          <li class="participant-list__item">
+            <span class="participant-list__name">Erik Johansson</span>
+            <span class="participant-list__type">Distans</span>
+          </li>
+          <li class="participant-list__item">
+            <span class="participant-list__name">Sara Lindqvist</span>
+            <span class="participant-list__type">Klassrum</span>
+          </li>
+          <li class="participant-list__item">
+            <span class="participant-list__name">Mohammed Ali</span>
+            <span class="participant-list__type">Distans</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Westcoast Education · Utbildningar inom webb och mobila lösningar</p>
+    </div>
+  </footer>
+</body>
+</html>

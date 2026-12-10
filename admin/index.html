@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration – Westcoast Education</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="../index.html">Westcoast<span class="logo__highlight"> Education</span></a>
+      <nav class="nav" aria-label="Huvudmeny">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="../index.html">Kurser</a></li>
+          <li><a class="nav__link" href="../login.html">Logga in</a></li>
+          <li>
+            <a class="nav__link nav__link--active" href="./" aria-current="page" aria-label="Administration">
+              <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>Administration</h1>
+
+      <div class="admin-layout">
+        <section class="card" aria-labelledby="add-course-title">
+          <h2 id="add-course-title">Lägg till kurs</h2>
+
+          <!-- JS: lyssna på "submit", skapa ett kursobjekt och lägg till det i courses-arrayen -->
+          <form class="form" id="add-course-form">
+            <div class="form__group">
+              <label class="form__label" for="course-title-input">Kurstitel</label>
+              <input class="form__input" type="text" id="course-title-input" name="title" required>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="course-number-input">Kursnummer</label>
+              <input class="form__input" type="text" id="course-number-input" name="number" placeholder="WE-401" required>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="course-days-input">Antal dagar</label>
+              <input class="form__input" type="number" id="course-days-input" name="days" min="1" required>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="course-cost-input">Kostnad (kr)</label>
+              <input class="form__input" type="number" id="course-cost-input" name="cost" min="0" step="1" required>
+            </div>
+
+            <button class="button button--full" type="submit">Lägg till kurs</button>
+          </form>
+        </section>
+
+        <section aria-labelledby="bookings-title">
+          <h2 id="bookings-title">Bokningar per kurs</h2>
+
+          <!-- JS: töm behållaren och skapa en .booking-group per kurs med kursens bokningar i tabellen -->
+          <div id="bookings-list">
+            <article class="card booking-group">
+              <h3>JavaScript grundkurs <span class="booking-group__count">(WE-101 · 3 bokningar)</span></h3>
+              <div class="table-wrapper">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Namn</th>
+                      <th scope="col">E-post</th>
+                      <th scope="col">Mobil</th>
+                      <th scope="col">Upplägg</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Anna Svensson</td>
+                      <td>anna.svensson@example.com</td>
+                      <td>070-111 22 33</td>
+                      <td>Klassrum</td>
+                    </tr>
+                    <tr>
+                      <td>Erik Johansson</td>
+                      <td>erik.johansson@example.com</td>
+                      <td>073-444 55 66</td>
+                      <td>Distans</td>
+                    </tr>
+                    <tr>
+                      <td>Sara Lindqvist</td>
+                      <td>sara.lindqvist@example.com</td>
+                      <td>076-777 88 99</td>
+                      <td>Klassrum</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card booking-group">
+              <h3>Modern HTML och CSS <span class="booking-group__count">(WE-102 · 1 bokning)</span></h3>
+              <div class="table-wrapper">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Namn</th>
+                      <th scope="col">E-post</th>
+                      <th scope="col">Mobil</th>
+                      <th scope="col">Upplägg</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Mohammed Ali</td>
+                      <td>mohammed.ali@example.com</td>
+                      <td>072-123 45 67</td>
+                      <td>Distans</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Westcoast Education · Utbildningar inom webb och mobila lösningar</p>
+    </div>
+  </footer>
+</body>
+</html>
