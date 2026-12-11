@@ -6,7 +6,7 @@
   color: var(--color-surface);
 }
 
-.site-header__inner {
+.header-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -22,11 +22,11 @@
   text-decoration: none;
 }
 
-.logo__highlight {
+.logo-highlight {
   color: var(--color-highlight);
 }
 
-.nav__list {
+.nav-list {
   display: flex;
   align-items: center;
   gap: var(--space-m);
@@ -35,7 +35,7 @@
   list-style: none;
 }
 
-.nav__link {
+.nav-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
@@ -44,17 +44,17 @@
   font-weight: 500;
 }
 
-.nav__link:hover,
-.nav__link--active {
+.nav-link:hover,
+.nav-link-active {
   color: var(--color-highlight);
 }
 
-.nav__link--active {
+.nav-link-active {
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
 
-.nav__icon {
+.nav-icon {
   width: 1.5rem;
   height: 1.5rem;
 }

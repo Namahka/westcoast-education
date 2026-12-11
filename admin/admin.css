@@ -7,7 +7,7 @@
   align-content: start;
 }
 
-.course-row__teacher {
+.row-teacher {
   min-width: 11rem;
 }
 
@@ -20,7 +20,7 @@
   margin-bottom: var(--space-l);
 }
 
-.booking-group__count {
+.booking-count {
   color: var(--color-text-muted);
   font-size: var(--font-size-small);
   font-weight: 400;

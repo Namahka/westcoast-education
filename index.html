@@ -16,15 +16,15 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="logo" href="index.html">Westcoast<span class="logo__highlight"> Education</span></a>
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Westcoast<span class="logo-highlight"> Education</span></a>
       <nav class="nav" aria-label="Huvudmeny">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="pages/courses/courses.html">Kurser</a></li>
-          <li><a class="nav__link" href="pages/login/login.html">Logga in</a></li>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="pages/courses/courses.html">Kurser</a></li>
+          <li><a class="nav-link" href="pages/login/login.html">Logga in</a></li>
           <li>
-            <a class="nav__link" href="admin/" aria-label="Administration">
-              <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <a class="nav-link" href="admin/" aria-label="Administration">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"/>
                 <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
               </svg>
@@ -35,25 +35,25 @@
     </div>
   </header>
 
-  <main class="main--with-hero">
+  <main class="main-hero">
     <section class="hero" aria-labelledby="page-title">
       <div class="container">
-        <h1 class="hero__title" id="page-title">Lär dig webb- och apputveckling</h1>
-        <p class="hero__text">Lärarledda kurser i klassrum strax norr om Göteborg eller på distans. Hitta kursen som tar dig vidare.</p>
+        <h1 class="hero-title" id="page-title">Lär dig webb- och apputveckling</h1>
+        <p class="hero-text">Lärarledda kurser i klassrum strax norr om Göteborg eller på distans. Hitta kursen som tar dig vidare.</p>
         <a class="button" href="pages/courses/courses.html">Se alla kurser</a>
       </div>
     </section>
 
     <div class="container">
       <section class="section" aria-labelledby="popular-title">
-        <div class="section__header">
+        <div class="section-header">
           <h2 id="popular-title">Populära kurser</h2>
         </div>
 
         <!-- JS: skapa ett <li> med kurskort för varje populär kurs i courses-arrayen -->
         <ul class="course-grid" id="popular-courses"></ul>
 
-        <div class="section__actions">
+        <div class="section-actions">
           <a class="button" href="pages/courses/courses.html">Visa alla kurser</a>
         </div>
       </section>

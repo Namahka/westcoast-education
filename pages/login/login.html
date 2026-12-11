@@ -1,15 +1,109 @@
-/* Logga in / skapa konto (pages/login/login.html) */
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logga in – Westcoast Education</title>
+  <link rel="stylesheet" href="../../assets/colors.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/navbar.css">
+  <link rel="stylesheet" href="../../assets/utilities.css">
+  <link rel="stylesheet" href="login.css">
+  <script src="../../assets/utils.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Westcoast<span class="logo-highlight"> Education</span></a>
+      <nav class="nav" aria-label="Huvudmeny">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../courses/courses.html">Kurser</a></li>
+          <li><a class="nav-link nav-link-active" href="login.html" aria-current="page">Logga in</a></li>
+          <li>
+            <a class="nav-link" href="../../admin/" aria-label="Administration">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-/* --- Logga in / skapa konto bredvid varandra --- */
-.auth-layout {
-  display: grid;
-  gap: var(--space-l);
-  max-width: 60rem;
-}
+  <main>
+    <div class="container auth-layout">
+      <section class="card" aria-labelledby="login-title">
+        <h1 id="login-title">Logga in</h1>
+        <p class="section-intro">Har du redan ett konto? Logga in för att boka kurser.</p>
 
-@media (min-width: 48rem) {
-  .auth-layout {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
-}
+        <!-- JS: lyssna på "submit", stoppa sidladdning, spara att användaren är inloggad och skicka vidare till booking.html (location.href) -->
+        <form class="form" id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">E-postadress</label>
+            <input class="form-input" type="email" id="login-email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Lösenord</label>
+            <input class="form-input" type="password" id="login-password" name="password" autocomplete="current-password" required>
+          </div>
+
+          <button class="button button-full" type="submit">Logga in</button>
+        </form>
+      </section>
+
+      <section class="card" id="create-account" aria-labelledby="register-title">
+        <h2 id="register-title">Skapa konto</h2>
+        <p class="section-intro">Ny hos oss? Skapa ett konto för att kunna boka kurser.</p>
+
+        <!-- JS: lyssna på "submit", stoppa sidladdning, spara användaren som inloggad och öppna register-popup med showModal() -->
+        <form class="form" id="register-form">
+          <div class="form-group">
+            <label class="form-label" for="register-name">Namn</label>
+            <input class="form-input" type="text" id="register-name" name="name" autocomplete="name" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="register-email">E-postadress</label>
+            <input class="form-input" type="email" id="register-email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="register-password">Lösenord</label>
+            <input class="form-input" type="password" id="register-password" name="password" autocomplete="new-password" minlength="6" required>
+            <p class="form-hint">Minst 6 tecken</p>
+          </div>
+
+          <button class="button button-secondary button-full" type="submit">Skapa konto</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Popup: <dialog> är dold tills JS anropar showModal(). close() stänger den. -->
+    <dialog class="popup" id="login-popup" aria-labelledby="popup-title">
+      <span class="popup-icon" aria-hidden="true">&check;</span>
+      <h2 id="popup-title">Du är inloggad</h2>
+      <p>Välkommen tillbaka! Nu kan du boka kurser.</p>
+      <a class="button" href="../courses/courses.html">Till kurserna</a>
+    </dialog>
+
+    <!-- Popup: visas när kontot är skapat. Öppnas med showModal() på samma sätt som login-popup. -->
+    <dialog class="popup" id="register-popup" aria-labelledby="register-popup-title">
+      <span class="popup-icon" aria-hidden="true">&check;</span>
+      <h2 id="register-popup-title">Ditt konto är skapat</h2>
+      <p>Välkommen till Westcoast Education! Nu är du inloggad och kan boka kurser.</p>
+      <!-- JS: sätt href till bokningssidan användaren kom ifrån, t.ex. booking.html?id=1 -->
+      <a class="button" id="register-continue" href="../booking/booking.html">Fortsätt till bokningen</a>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Westcoast Education · Utbildningar inom webb och mobila lösningar</p>
+    </div>
+  </footer>
+</body>
+</html>

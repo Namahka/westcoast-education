@@ -1,7 +1,7 @@
 /* Startsidan (index.html) */
 
 /* Startsidan börjar med en hero som ska ligga kant i kant med sidhuvudet */
-.main--with-hero {
+.main-hero {
   padding-top: 0;
 }
 
@@ -13,11 +13,11 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.hero__title {
+.hero-title {
   font-size: var(--font-size-h1);
 }
 
-.hero__text {
+.hero-text {
   max-width: 40rem;
   font-size: var(--font-size-large);
   color: var(--color-text-muted);

@@ -13,7 +13,7 @@
   border-left: 6px solid var(--color-accent);
 }
 
-.login-required__actions {
+.login-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-s);

@@ -4,23 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kurs – Westcoast Education</title>
-  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/colors.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/navbar.css">
+  <link rel="stylesheet" href="../../assets/utilities.css">
+  <link rel="stylesheet" href="course.css">
   <script src="../../data/courses.js" defer></script>
   <script src="../../data/teachers.js" defer></script>
-  <script src="../../data/utils.js" defer></script>
-  <script src="../../data/course.js" defer></script>
+  <script src="../../assets/utils.js" defer></script>
+  <script src="course.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="logo" href="../../index.html">Westcoast<span class="logo__highlight"> Education</span></a>
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Westcoast<span class="logo-highlight"> Education</span></a>
       <nav class="nav" aria-label="Huvudmeny">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="../courses/courses.html">Kurser</a></li>
-          <li><a class="nav__link" href="../login/login.html">Logga in</a></li>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../courses/courses.html">Kurser</a></li>
+          <li><a class="nav-link" href="../login/login.html">Logga in</a></li>
           <li>
-            <a class="nav__link" href="../../admin/" aria-label="Administration">
-              <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <a class="nav-link" href="../../admin/" aria-label="Administration">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"/>
                 <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
               </svg>
@@ -37,18 +41,18 @@
 
       <!-- JS: hämta kursens id från adressen (?id=1) och fyll i innehållet nedan från courses-arrayen -->
       <article class="course-details section" id="course-details">
-        <img class="course-details__image" id="course-image" src="../../assets/images/placeholder.svg" alt="">
+        <img class="details-image" id="course-image" src="../../assets/images/placeholder.svg" alt="">
 
-        <div class="course-details__info">
+        <div class="details-info">
           <div>
-            <p class="course-details__number">Kursnummer <span id="course-number"></span></p>
+            <p class="details-number">Kursnummer <span id="course-number"></span></p>
             <h1 id="course-title"></h1>
             <p id="course-description"></p>
 
             <!-- JS: sätt betyget med course-rating-stars.style.setProperty("--rating", 4.5) och skriv siffrorna i spanen -->
             <p class="rating" id="course-rating">
-              <span class="rating__stars" id="course-rating-stars" style="--rating: 0;" aria-hidden="true">★★★★★</span>
-              <span class="rating__text">
+              <span class="rating-stars" id="course-rating-stars" style="--rating: 0;" aria-hidden="true">★★★★★</span>
+              <span class="rating-text">
                 <span id="course-rating-value"></span> av 5 i snittbetyg
                 (<span id="course-rating-count"></span> omdömen)
               </span>
@@ -56,22 +60,22 @@
           </div>
 
           <dl class="fact-list card">
-            <dt class="fact-list__term">Lärare</dt>
-            <dd class="fact-list__value" id="course-teacher"></dd>
-            <dt class="fact-list__term">Antal dagar</dt>
-            <dd class="fact-list__value" id="course-days"></dd>
-            <dt class="fact-list__term">Upplägg</dt>
-            <dd class="fact-list__value" id="course-format"></dd>
-            <dt class="fact-list__term">Datum</dt>
-            <dd class="fact-list__value" id="course-dates"></dd>
-            <dt class="fact-list__term">Pris</dt>
-            <dd class="fact-list__value" id="course-price"></dd>
+            <dt class="fact-term">Lärare</dt>
+            <dd class="fact-value" id="course-teacher"></dd>
+            <dt class="fact-term">Antal dagar</dt>
+            <dd class="fact-value" id="course-days"></dd>
+            <dt class="fact-term">Upplägg</dt>
+            <dd class="fact-value" id="course-format"></dd>
+            <dt class="fact-term">Datum</dt>
+            <dd class="fact-value" id="course-dates"></dd>
+            <dt class="fact-term">Pris</dt>
+            <dd class="fact-value" id="course-price"></dd>
           </dl>
 
           <!-- JS: lägg kursens id i länkarna, t.ex. booking.html?id=1&type=classroom -->
-          <div class="course-details__actions">
+          <div class="details-actions">
             <a class="button" id="book-classroom" href="../booking/booking.html">Boka klassrum</a>
-            <a class="button button--secondary" id="book-distance" href="../booking/booking.html">Boka distans</a>
+            <a class="button button-secondary" id="book-distance" href="../booking/booking.html">Boka distans</a>
           </div>
         </div>
       </article>

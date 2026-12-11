@@ -6,26 +6,26 @@
   gap: var(--space-l);
 }
 
-.course-details__image {
+.details-image {
   width: 100%;
   border-radius: var(--radius);
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
 
-.course-details__info {
+.details-info {
   display: flex;
   flex-direction: column;
   gap: var(--space-m);
 }
 
-.course-details__number {
+.details-number {
   margin: 0;
   color: var(--color-text-muted);
   font-weight: 600;
 }
 
-.course-details__actions {
+.details-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-s);
@@ -43,7 +43,7 @@
   color: var(--color-text-muted);
 }
 
-.rating__stars {
+.rating-stars {
   --rating: 0;
   font-size: var(--font-size-large);
   letter-spacing: 0.1em;
@@ -66,12 +66,12 @@
   list-style: none;
 }
 
-.content-list__item {
+.content-item {
   position: relative;
   padding-left: var(--space-l);
 }
 
-.content-list__item::before {
+.content-item::before {
   content: "✓";
   position: absolute;
   left: 0;

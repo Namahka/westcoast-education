@@ -8,21 +8,21 @@
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="../../assets/navbar.css">
   <link rel="stylesheet" href="../../assets/utilities.css">
-  <link rel="stylesheet" href="courses.css">
   <script src="../../data/courses.js" defer></script>
   <script src="../../assets/utils.js" defer></script>
+  <script src="courses.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="logo" href="../../index.html">Westcoast<span class="logo__highlight"> Education</span></a>
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html">Westcoast<span class="logo-highlight"> Education</span></a>
       <nav class="nav" aria-label="Huvudmeny">
-        <ul class="nav__list">
-          <li><a class="nav__link nav__link--active" href="courses.html" aria-current="page">Kurser</a></li>
-          <li><a class="nav__link" href="../login/login.html">Logga in</a></li>
+        <ul class="nav-list">
+          <li><a class="nav-link nav-link-active" href="courses.html" aria-current="page">Kurser</a></li>
+          <li><a class="nav-link" href="../login/login.html">Logga in</a></li>
           <li>
-            <a class="nav__link" href="../../admin/" aria-label="Administration">
-              <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <a class="nav-link" href="../../admin/" aria-label="Administration">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"/>
                 <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
               </svg>
@@ -36,10 +36,10 @@
   <main>
     <div class="container">
       <section class="section" aria-labelledby="all-courses-title">
-        <div class="section__header">
+        <div class="section-header">
           <h1 id="all-courses-title">Alla kurser</h1>
         </div>
-        <p class="section__intro">Klicka på en kurs för att se datum, upplägg och pris.</p>
+        <p class="section-intro">Klicka på en kurs för att se datum, upplägg och pris.</p>
 
         <!-- JS: skapa ett <li> med kurskort för varje kurs i courses-arrayen -->
         <ul class="course-grid" id="course-list"></ul>

@@ -5,7 +5,7 @@
 }
 
 /* Knapp under en kurslista, t.ex. "Visa alla kurser" */
-.section__actions {
+.section-actions {
   display: flex;
   justify-content: center;
   margin-top: var(--space-xl);

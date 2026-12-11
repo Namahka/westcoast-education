@@ -17,15 +17,15 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="logo" href="../index.html">Westcoast<span class="logo__highlight"> Education</span></a>
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">Westcoast<span class="logo-highlight"> Education</span></a>
       <nav class="nav" aria-label="Huvudmeny">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="../pages/courses/courses.html">Kurser</a></li>
-          <li><a class="nav__link" href="../pages/login/login.html">Logga in</a></li>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../pages/courses/courses.html">Kurser</a></li>
+          <li><a class="nav-link" href="../pages/login/login.html">Logga in</a></li>
           <li>
-            <a class="nav__link nav__link--active" href="./" aria-current="page" aria-label="Administration">
-              <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <a class="nav-link nav-link-active" href="./" aria-current="page" aria-label="Administration">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"/>
                 <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
               </svg>
@@ -47,41 +47,41 @@
 
             <!-- JS: lyssna på "submit", skapa ett kursobjekt och lägg till det i courses-arrayen -->
             <form class="form" id="add-course-form">
-              <div class="form__group">
-                <label class="form__label" for="course-title-input">Kurstitel</label>
-                <input class="form__input" type="text" id="course-title-input" name="title" required>
+              <div class="form-group">
+                <label class="form-label" for="course-title-input">Kurstitel</label>
+                <input class="form-input" type="text" id="course-title-input" name="title" required>
               </div>
 
-              <div class="form__group">
-                <label class="form__label" for="course-number-input">Kursnummer</label>
-                <input class="form__input" type="text" id="course-number-input" name="number" placeholder="WE-401" required>
+              <div class="form-group">
+                <label class="form-label" for="course-number-input">Kursnummer</label>
+                <input class="form-input" type="text" id="course-number-input" name="number" placeholder="WE-401" required>
               </div>
 
-              <div class="form__group">
-                <label class="form__label" for="course-days-input">Antal dagar</label>
-                <input class="form__input" type="number" id="course-days-input" name="days" min="1" required>
+              <div class="form-group">
+                <label class="form-label" for="course-days-input">Antal dagar</label>
+                <input class="form-input" type="number" id="course-days-input" name="days" min="1" required>
               </div>
 
-              <div class="form__group">
-                <label class="form__label" for="course-cost-input">Kostnad (kr)</label>
-                <input class="form__input" type="number" id="course-cost-input" name="cost" min="0" step="1" required>
+              <div class="form-group">
+                <label class="form-label" for="course-cost-input">Kostnad (kr)</label>
+                <input class="form-input" type="number" id="course-cost-input" name="cost" min="0" step="1" required>
               </div>
 
               <!-- JS: fyll listan med lärarna från teachers-arrayen -->
-              <div class="form__group">
-                <label class="form__label" for="course-teacher-input">Lärare</label>
-                <select class="form__input" id="course-teacher-input" name="teacher" required>
+              <div class="form-group">
+                <label class="form-label" for="course-teacher-input">Lärare</label>
+                <select class="form-input" id="course-teacher-input" name="teacher" required>
                   <option value="">Välj lärare</option>
                 </select>
               </div>
 
-              <div class="form__group">
-                <label class="form__label" for="course-content-input">Kursinnehåll</label>
-                <textarea class="form__input" id="course-content-input" name="content" rows="4"></textarea>
-                <p class="form__hint">En punkt per rad</p>
+              <div class="form-group">
+                <label class="form-label" for="course-content-input">Kursinnehåll</label>
+                <textarea class="form-input" id="course-content-input" name="content" rows="4"></textarea>
+                <p class="form-hint">En punkt per rad</p>
               </div>
 
-              <button class="button button--full" type="submit">Lägg till kurs</button>
+              <button class="button button-full" type="submit">Lägg till kurs</button>
             </form>
           </section>
 
@@ -90,17 +90,17 @@
 
             <!-- JS: lyssna på "submit", lägg till läraren i teachers-arrayen och uppdatera alla lärarlistor -->
             <form class="form" id="add-teacher-form">
-              <div class="form__group">
-                <label class="form__label" for="teacher-name-input">Namn</label>
-                <input class="form__input" type="text" id="teacher-name-input" name="name" required>
+              <div class="form-group">
+                <label class="form-label" for="teacher-name-input">Namn</label>
+                <input class="form-input" type="text" id="teacher-name-input" name="name" required>
               </div>
 
-              <div class="form__group">
-                <label class="form__label" for="teacher-email-input">E-postadress</label>
-                <input class="form__input" type="email" id="teacher-email-input" name="email" required>
+              <div class="form-group">
+                <label class="form-label" for="teacher-email-input">E-postadress</label>
+                <input class="form-input" type="email" id="teacher-email-input" name="email" required>
               </div>
 
-              <button class="button button--secondary button--full" type="submit">Lägg till lärare</button>
+              <button class="button button-secondary button-full" type="submit">Lägg till lärare</button>
             </form>
           </section>
         </div>
@@ -108,10 +108,10 @@
         <div class="admin-column">
           <section class="card" aria-labelledby="courses-title">
             <h2 id="courses-title">Kurser och lärare</h2>
-            <p class="section__intro">Byt lärare i listan för att matcha läraren till kursen, eller ta bort en kurs.</p>
+            <p class="section-intro">Byt lärare i listan för att matcha läraren till kursen, eller ta bort en kurs.</p>
 
             <!-- JS: skapa en <tr> per kurs. data-course-id på select och knapp talar om vilken kurs det gäller.
-                 Lyssna på "change" på .course-row__teacher (byt lärare) och "click" på .course-row__delete (ta bort kursen ur courses-arrayen). -->
+                 Lyssna på "change" på .row-teacher (byt lärare) och "click" på .row-delete (ta bort kursen ur courses-arrayen). -->
             <div class="table-wrapper">
               <table class="table">
                 <thead>
