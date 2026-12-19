@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="../../assets/navbar.css">
   <link rel="stylesheet" href="../../assets/utilities.css">
   <link rel="stylesheet" href="booking.css">
-  <script src="../../data/courses.js" defer></script>
-  <script src="../../data/bookings.js" defer></script>
+  <script src="../../assets/httpClient.js" defer></script>
   <script src="../../assets/utils.js" defer></script>
   <script src="booking.js" defer></script>
 </head>
@@ -39,7 +38,6 @@
     <div class="container narrow">
       <h1>Boka kurs</h1>
 
-      <!-- JS: fyll i vald kurs från courses-arrayen med hjälp av ?id= i adressen -->
       <section class="card booking-summary" aria-labelledby="summary-title">
         <h2 id="summary-title">Din kurs</h2>
         <dl class="fact-list">
@@ -47,29 +45,27 @@
           <dd class="fact-value" id="summary-title-value"></dd>
           <dt class="fact-term">Kursnummer</dt>
           <dd class="fact-value" id="summary-number"></dd>
+          <dt class="fact-term">Upplägg</dt>
+          <dd class="fact-value" id="summary-format"></dd>
           <dt class="fact-term">Pris</dt>
           <dd class="fact-value" id="summary-price"></dd>
         </dl>
       </section>
 
-      <!-- JS: om användaren INTE är inloggad visas denna ruta och formuläret nedan är dolt.
-           När användaren är inloggad: lägg till hidden här (login-required.hidden = true)
-           och ta bort hidden från formulärrutan (booking-form-section.hidden = false). -->
       <section class="card login-required" id="login-required" aria-labelledby="login-required-title">
         <h2 id="login-required-title">Logga in för att boka</h2>
         <p>Du behöver vara inloggad för att boka en kurs. Har du inget konto kan du skapa ett gratis.</p>
         <div class="login-actions">
-          <a class="button" href="../login/login.html">Logga in</a>
-          <a class="button button-secondary" href="../login/login.html#create-account">Skapa konto</a>
+          <a class="button" id="login-link" href="../login/login.html">Logga in</a>
+          <a class="button button-secondary" id="register-link" href="../login/login.html#create-account">Skapa konto</a>
         </div>
       </section>
 
       <section class="card" id="booking-form-section" aria-labelledby="form-title" hidden>
         <h2 id="form-title">Dina uppgifter</h2>
 
-        <!-- JS: lyssna på "submit", stoppa sidladdning, spara bokningen i bookings-arrayen och öppna booking-popup med showModal() -->
         <form class="form" id="booking-form">
-          <fieldset class="form-fieldset">
+          <fieldset class="form-fieldset" id="type-fieldset">
             <legend class="form-legend">Hur vill du delta?</legend>
             <label class="form-option">
               <input type="radio" name="type" value="classroom" checked>
@@ -107,7 +103,6 @@
       </section>
     </div>
 
-    <!-- Popup: <dialog> är dold tills JS anropar showModal() efter att bokningen skickats. -->
     <dialog class="popup" id="booking-popup" aria-labelledby="booking-popup-title">
       <span class="popup-icon" aria-hidden="true">&check;</span>
       <h2 id="booking-popup-title">Din bokning är bekräftad</h2>
