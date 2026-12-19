@@ -1,15 +1,40 @@
 /* Logga in / skapa konto (pages/login/login.html) */
 
-/* --- Logga in / skapa konto bredvid varandra --- */
+/* --- Ett formulär åt gången, centrerat --- */
 .auth-layout {
-  display: grid;
-  gap: var(--space-l);
-  max-width: 60rem;
+  max-width: 28rem;
 }
 
-@media (min-width: 48rem) {
-  .auth-layout {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
+/* "Skapa konto" är dold från början */
+.register-section {
+  display: none;
+}
+
+/* När adressen slutar på #create-account: visa "Skapa konto" ... */
+.register-section:target {
+  display: block;
+}
+
+/* ... och dölj "Logga in" */
+.auth-layout:has(.register-section:target) .login-section {
+  display: none;
+}
+
+/* --- Texten med länk under formuläret --- */
+.switch-text {
+  margin-top: var(--space-l);
+  text-align: center;
+}
+
+.switch-link {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.switch-link:hover {
+  background-color: var(--color-accent);
 }

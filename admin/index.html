@@ -9,9 +9,7 @@
   <link rel="stylesheet" href="../assets/navbar.css">
   <link rel="stylesheet" href="../assets/utilities.css">
   <link rel="stylesheet" href="admin.css">
-  <script src="../data/courses.js" defer></script>
-  <script src="../data/teachers.js" defer></script>
-  <script src="../data/bookings.js" defer></script>
+  <script src="../assets/httpClient.js" defer></script>
   <script src="../assets/utils.js" defer></script>
   <script src="admin.js" defer></script>
 </head>
@@ -39,13 +37,13 @@
   <main>
     <div class="container">
       <h1>Administration</h1>
+      <p class="section-intro" id="admin-message" role="status"></p>
 
       <div class="admin-layout">
         <div class="admin-column">
           <section class="card" aria-labelledby="add-course-title">
             <h2 id="add-course-title">Lägg till kurs</h2>
 
-            <!-- JS: lyssna på "submit", skapa ett kursobjekt och lägg till det i courses-arrayen -->
             <form class="form" id="add-course-form">
               <div class="form-group">
                 <label class="form-label" for="course-title-input">Kurstitel</label>
@@ -58,6 +56,11 @@
               </div>
 
               <div class="form-group">
+                <label class="form-label" for="course-description-input">Beskrivning</label>
+                <textarea class="form-input" id="course-description-input" name="description" rows="3" required></textarea>
+              </div>
+
+              <div class="form-group">
                 <label class="form-label" for="course-days-input">Antal dagar</label>
                 <input class="form-input" type="number" id="course-days-input" name="days" min="1" required>
               </div>
@@ -67,7 +70,28 @@
                 <input class="form-input" type="number" id="course-cost-input" name="cost" min="0" step="1" required>
               </div>
 
-              <!-- JS: fyll listan med lärarna från teachers-arrayen -->
+              <div class="form-group">
+                <label class="form-label" for="course-start-input">Startdatum</label>
+                <input class="form-input" type="date" id="course-start-input" name="startDate" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="course-end-input">Slutdatum</label>
+                <input class="form-input" type="date" id="course-end-input" name="endDate" required>
+              </div>
+
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">Upplägg</legend>
+                <label class="form-option">
+                  <input type="checkbox" id="course-classroom-input" checked>
+                  Klassrum
+                </label>
+                <label class="form-option">
+                  <input type="checkbox" id="course-distance-input" checked>
+                  Distans
+                </label>
+              </fieldset>
+
               <div class="form-group">
                 <label class="form-label" for="course-teacher-input">Lärare</label>
                 <select class="form-input" id="course-teacher-input" name="teacher" required>
@@ -88,7 +112,6 @@
           <section class="card" aria-labelledby="add-teacher-title">
             <h2 id="add-teacher-title">Lägg till lärare</h2>
 
-            <!-- JS: lyssna på "submit", lägg till läraren i teachers-arrayen och uppdatera alla lärarlistor -->
             <form class="form" id="add-teacher-form">
               <div class="form-group">
                 <label class="form-label" for="teacher-name-input">Namn</label>
@@ -110,8 +133,6 @@
             <h2 id="courses-title">Kurser och lärare</h2>
             <p class="section-intro">Byt lärare i listan för att matcha läraren till kursen, eller ta bort en kurs.</p>
 
-            <!-- JS: skapa en <tr> per kurs. data-course-id på select och knapp talar om vilken kurs det gäller.
-                 Lyssna på "change" på .row-teacher (byt lärare) och "click" på .row-delete (ta bort kursen ur courses-arrayen). -->
             <div class="table-wrapper">
               <table class="table">
                 <thead>
@@ -129,13 +150,18 @@
 
           <section aria-labelledby="bookings-title">
             <h2 id="bookings-title">Bokade deltagare per kurs</h2>
-
-            <!-- JS: skapa en .booking-group per kurs med kursens bokningar i tabellen -->
             <div id="bookings-list"></div>
           </section>
         </div>
       </div>
     </div>
+
+    <dialog class="popup" id="delete-dialog" aria-labelledby="delete-dialog-title">
+      <h2 id="delete-dialog-title">Ta bort kurs?</h2>
+      <p id="delete-dialog-text"></p>
+      <button class="button" type="button" id="confirm-delete">Ta bort</button>
+      <button class="button button-secondary" type="button" id="cancel-delete">Avbryt</button>
+    </dialog>
   </main>
 
   <footer class="site-footer">
