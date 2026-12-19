@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="../../assets/navbar.css">
   <link rel="stylesheet" href="../../assets/utilities.css">
   <link rel="stylesheet" href="course.css">
-  <script src="../../data/courses.js" defer></script>
-  <script src="../../data/teachers.js" defer></script>
+  <script src="../../assets/httpClient.js" defer></script>
   <script src="../../assets/utils.js" defer></script>
   <script src="course.js" defer></script>
 </head>
@@ -39,7 +38,6 @@
     <div class="container">
       <p><a href="../courses/courses.html">&larr; Tillbaka till alla kurser</a></p>
 
-      <!-- JS: hämta kursens id från adressen (?id=1) och fyll i innehållet nedan från courses-arrayen -->
       <article class="course-details section" id="course-details">
         <img class="details-image" id="course-image" src="../../assets/images/placeholder.svg" alt="">
 
@@ -49,7 +47,6 @@
             <h1 id="course-title"></h1>
             <p id="course-description"></p>
 
-            <!-- JS: sätt betyget med course-rating-stars.style.setProperty("--rating", 4.5) och skriv siffrorna i spanen -->
             <p class="rating" id="course-rating">
               <span class="rating-stars" id="course-rating-stars" style="--rating: 0;" aria-hidden="true">★★★★★</span>
               <span class="rating-text">
@@ -72,18 +69,16 @@
             <dd class="fact-value" id="course-price"></dd>
           </dl>
 
-          <!-- JS: lägg kursens id i länkarna, t.ex. booking.html?id=1&type=classroom -->
-          <div class="details-actions">
+          <div class="details-actions" id="course-actions">
             <a class="button" id="book-classroom" href="../booking/booking.html">Boka klassrum</a>
             <a class="button button-secondary" id="book-distance" href="../booking/booking.html">Boka distans</a>
           </div>
         </div>
       </article>
 
-      <section class="card section" aria-labelledby="content-title">
+      <section class="card section" id="content-section" aria-labelledby="content-title">
         <h2 id="content-title">Kursinnehåll</h2>
 
-        <!-- JS: skapa ett <li> för varje punkt i kursens innehåll -->
         <ul class="content-list" id="course-content"></ul>
       </section>
     </div>
