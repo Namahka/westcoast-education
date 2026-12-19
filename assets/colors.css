@@ -1,47 +1,45 @@
-/* Variabler: färger, typsnitt, avstånd (används av alla andra CSS-filer) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 :root {
-  /* Färger – grönt, sand och terrakotta (ingen blå eller lila) */
-  --color-primary: #2f5d50;
-  --color-primary-dark: #1f4037;
-  --color-accent: #e07a5f;
-  --color-accent-dark: #b4472f;
-  --color-highlight: #f2c98a;
-  --color-background: #faf7f2;
+  --color-primary: #111111;
+  --color-primary-dark: #000000;
+  --color-accent: #f5c518;
+  --color-accent-dark: #d9a800;
+  --color-highlight: #f5c518;
+  --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-muted-surface: #f1ece3;
-  --color-text: #1f2a24;
-  --color-text-muted: #5c6660;
-  --color-border: #ddd5c8;
-  --color-success: #3f7d4e;
+  --color-muted-surface: #f3f3f1;
+  --color-text: #111111;
+  --color-text-muted: #5f5f5f;
+  --color-border: #e4e4e0;
+  --color-success: #2f7d4e;
   --color-star: #e0a526;
-  --color-danger: #a23a2a;
+  --color-danger: #b3261e;
 
-  /* Typografi */
-  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-size-small: 0.875rem;
   --font-size-base: 1rem;
   --font-size-large: 1.25rem;
-  --font-size-h2: 1.5rem;
-  --font-size-h1: 2rem;
+  --font-size-h2: 1.75rem;
+  --font-size-h1: 2.25rem;
 
-  /* Avstånd */
   --space-xs: 0.25rem;
   --space-s: 0.5rem;
   --space-m: 1rem;
   --space-l: 1.5rem;
-  --space-xl: 2.5rem;
+  --space-xl: 3rem;
 
-  /* Övrigt */
-  --radius: 0.75rem;
-  --shadow: 0 4px 16px rgb(31 42 36 / 0.08);
+  --radius: 1.25rem;
+  --radius-small: 0.75rem;
+  --radius-pill: 999px;
+  --shadow: 0 2px 12px rgb(0 0 0 / 0.08);
   --max-width: 72rem;
   --transition: 150ms ease;
 }
 
 @media (min-width: 48rem) {
   :root {
-    --font-size-h1: 2.75rem;
-    --font-size-h2: 1.75rem;
+    --font-size-h1: 3rem;
+    --font-size-h2: 2.25rem;
   }
 }

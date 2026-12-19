@@ -1,12 +1,18 @@
 /* Sidhuvud och navigering */
 
-/* --- Sidhuvud och navigering --- */
+/* --- Sidhuvud och navigering (svart sidhuvud med vit text och gul accent) --- */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background-color: var(--color-primary);
   color: var(--color-surface);
 }
 
+/* Sidhuvudet går över hela bredden: logga längst till vänster, meny längst till höger */
 .header-inner {
+  max-width: none;
+  padding-inline: var(--space-l);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -17,9 +23,14 @@
 
 .logo {
   font-size: var(--font-size-large);
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--color-surface);
   text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--color-surface);
 }
 
 .logo-highlight {
@@ -29,7 +40,7 @@
 .nav-list {
   display: flex;
   align-items: center;
-  gap: var(--space-m);
+  gap: var(--space-l);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -46,15 +57,22 @@
 
 .nav-link:hover,
 .nav-link-active {
-  color: var(--color-highlight);
+  color: var(--color-accent);
 }
 
 .nav-link-active {
   text-decoration: underline;
-  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
 .nav-icon {
   width: 1.5rem;
   height: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .header-inner {
+    padding-inline: var(--space-xl);
+  }
 }

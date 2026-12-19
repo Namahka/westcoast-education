@@ -5,26 +5,48 @@
   padding-top: 0;
 }
 
-/* --- Hero (stor rubrik överst på startsidan) --- */
+/* --- Hero: svart bakgrund med vit text i mitten --- */
 .hero {
   margin-bottom: var(--space-xl);
-  padding-block: var(--space-xl);
-  background-color: var(--color-muted-surface);
-  border-bottom: 1px solid var(--color-border);
+  padding-block: 4rem;
+  text-align: center;
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  border-bottom: 6px solid var(--color-accent);
 }
 
 .hero-title {
+  max-width: 44rem;
+  margin-inline: auto;
   font-size: var(--font-size-h1);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-surface);
 }
 
 .hero-text {
-  max-width: 40rem;
+  max-width: 36rem;
+  margin-inline: auto;
+  margin-bottom: var(--space-l);
   font-size: var(--font-size-large);
-  color: var(--color-text-muted);
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* Knappen i heron är gul med svart text */
+.hero .button {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.hero .button:hover {
+  border-color: var(--color-surface);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
 }
 
 @media (min-width: 48rem) {
   .hero {
-    padding-block: 4rem;
+    padding-block: 7rem;
   }
 }

@@ -24,6 +24,9 @@ h2,
 h3 {
   margin: 0 0 var(--space-m);
   line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-primary);
 }
 
 h1 {
@@ -53,7 +56,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-accent-dark);
+  color: var(--color-text-muted);
 }
 
 :focus-visible {
@@ -81,21 +84,28 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: center;
   gap: var(--space-s);
+  text-align: center;
 }
 
 .section-intro {
   color: var(--color-text-muted);
 }
 
-/* --- Knappar (används på både <a> och <button>) --- */
+/* Ingress direkt under en centrerad rubrik blir också centrerad */
+.section-header + .section-intro {
+  font-size: var(--font-size-large);
+  text-align: center;
+}
+
+/* --- Knappar (används på både <a> och <button>) – runda "piller"-knappar --- */
 .button {
   display: inline-block;
-  padding: var(--space-s) var(--space-l);
-  border: 2px solid var(--color-accent-dark);
-  border-radius: var(--radius);
-  background-color: var(--color-accent-dark);
+  padding: 0.65rem var(--space-l);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
   color: var(--color-surface);
   font: inherit;
   font-weight: 600;
@@ -105,15 +115,16 @@ main {
   transition: background-color var(--transition);
 }
 
+/* Gul knapp med svart text när man håller musen över */
 .button:hover {
-  background-color: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
-  color: var(--color-surface);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
 }
 
 .button-secondary {
   background-color: transparent;
-  color: var(--color-accent-dark);
+  color: var(--color-primary);
 }
 
 .button-full {
@@ -142,42 +153,59 @@ main {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   gap: var(--space-l);
-  margin: 0;
+  margin: var(--space-l) 0 0;
   padding: 0;
   list-style: none;
 }
 
+/* Ljusgrått kort med rundad bild inuti */
 .course-card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
-  background-color: var(--color-surface);
+  padding: var(--space-m);
+  background-color: var(--color-muted-surface);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition: transform var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .course-card:hover {
   transform: translateY(-4px);
+  box-shadow: var(--shadow);
 }
 
 .card-image {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  border-radius: var(--radius-small);
+  cursor: pointer;
 }
 
 .card-body {
   display: flex;
   flex: 1;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-s);
-  padding: var(--space-m);
+  padding: var(--space-m) var(--space-xs) var(--space-xs);
 }
 
 .card-title {
   margin: 0;
+  font-size: 1.4rem;
+}
+
+/* Antal dagar visas som en liten vit etikett i kortet */
+.course-card .fact-value {
+  padding: 0.125rem var(--space-m);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .card-link {
@@ -186,19 +214,34 @@ main {
 }
 
 .card-link:hover {
-  color: var(--color-accent-dark);
+  color: var(--color-text-muted);
 }
 
 .card-footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
   margin-top: auto;
   padding-top: var(--space-s);
 }
 
 .card-price {
+  font-size: 1.5rem;
   font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* "Läs mer" i kortet blir en fylld mörk knapp */
+.card-footer .button-secondary {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.card-footer .button-secondary:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
 }
 
 /* --- Taggar (små etiketter, t.ex. "Populär" eller "Distans") --- */
@@ -222,8 +265,8 @@ main {
 }
 
 .tag-popular {
-  background-color: var(--color-accent-dark);
-  color: var(--color-surface);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
 }
 
 /* --- Faktalista (term + värde, t.ex. "Kursnummer: WE-101") --- */
@@ -244,12 +287,17 @@ main {
   font-weight: 600;
 }
 
-/* --- Kort/panel (vit ruta med skugga) --- */
+/* --- Kort/panel (ljusgrå rundad ruta, samma stil som kurskorten) --- */
 .card {
   padding: var(--space-l);
-  background-color: var(--color-surface);
+  background-color: var(--color-muted-surface);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+}
+
+/* Rubriker inuti en panel är lite mindre */
+.card h1,
+.card h2 {
+  font-size: 1.6rem;
 }
 
 /* --- Formulär --- */
@@ -271,9 +319,9 @@ main {
 
 .form-input {
   width: 100%;
-  padding: var(--space-s) var(--space-m);
+  padding: 0.65rem var(--space-m);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-small);
   background-color: var(--color-surface);
   font: inherit;
   color: inherit;
@@ -281,6 +329,8 @@ main {
 
 .form-input:focus {
   border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
 }
 
 textarea.form-input {
@@ -291,7 +341,8 @@ textarea.form-input {
   margin: 0;
   padding: var(--space-m);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
 }
 
 .form-legend {
@@ -323,7 +374,7 @@ textarea.form-input {
 }
 
 .popup::backdrop {
-  background-color: rgb(31 42 36 / 0.5);
+  background-color: rgb(0 0 0 / 0.6);
 }
 
 .popup-icon {
@@ -356,15 +407,21 @@ textarea.form-input {
   text-align: left;
 }
 
+.table {
+  background-color: var(--color-surface);
+}
+
 .table th {
-  background-color: var(--color-muted-surface);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 600;
 }
 
 /* --- Sidfot --- */
 .site-footer {
-  padding-block: var(--space-l);
+  padding-block: var(--space-xl);
   background-color: var(--color-primary-dark);
-  color: var(--color-muted-surface);
+  color: rgb(255 255 255 / 0.75);
   font-size: var(--font-size-small);
   text-align: center;
 }
