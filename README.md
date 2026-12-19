@@ -1,15 +1,39 @@
 # Westcoast Education
 
-Skoluppgift: kursplattform för Westcoast Education, byggd med HTML, CSS och vanilla JavaScript.
+Skoluppgift: en webbplats där man kan se och boka kurser hos Westcoast Education. Byggd med HTML, CSS och JavaScript. Datan hämtas från json-server.
 
 ## Sidor
 
-| Fil | Innehåll |
+| Sida | Innehåll |
 | --- | --- |
-| `index.html` | Startsida med populära kurser och alla kurser |
-| `course.html` | Kursdetaljer och bokade deltagare |
-| `booking.html` | Bokningsformulär (namn, faktureringsadress, e-post, mobil) |
-| `login.html` | Inloggning med popup "Du är inloggad" |
-| `admin/index.html` | Lägg till kurs och se bokningar per kurs (nås via `/admin`) |
+| `index.html` | Startsida med populära kurser |
+| `pages/courses/courses.html` | Alla kurser |
+| `pages/course/course.html` | Information om en kurs |
+| `pages/booking/booking.html` | Boka en kurs (klassrum eller distans) |
+| `pages/login/login.html` | Logga in och skapa konto |
+| `admin/index.html` | Lägg till och ta bort kurser, lägg till lärare, byt lärare och se bokningar |
 
-All CSS ligger i `css/style.css`. Färger, avstånd och typsnitt styrs av variablerna i `:root`.
+## Starta projektet
+
+1. Installera paketen:
+
+   ```
+   npm install
+   ```
+
+2. Starta json-server:
+
+   ```
+   npx json-server db.json
+   ```
+
+   Servern körs på `http://localhost:3000`.
+
+3. Öppna `index.html` med Live Server i VS Code.
+
+## Bra att veta
+
+- Inloggningen är fejkad. När man loggar in eller skapar ett konto sparas bara att man är inloggad i `localStorage`.
+- Man måste vara inloggad för att kunna boka en kurs.
+- Admin-sidan nås via kugghjulet i menyn.
+- `db.json` ignoreras av Live Server (se `.vscode/settings.json`), så sidan laddas inte om när något sparas.
